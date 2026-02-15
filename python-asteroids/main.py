@@ -8,7 +8,12 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
 
     pygame.init()
+    game_clock = pygame.time.Clock()
+    dt = 0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+
+    # Game loop starts here
 
     while True:
         log_state()
@@ -21,6 +26,8 @@ def main():
         screen.fill("black")
 
         pygame.display.flip()
+
+        dt = game_clock.tick(60) / 1000       
 
 
 if __name__ == "__main__":
